@@ -1,1 +1,38 @@
+name: Deploy web version to GitHub Pages
 
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write app config from secrets
+        run: |
+          cat > www/js/config.js <<'EOF'
+          window.CONFIG = { API_URL: "__API_URL__", APP_KEY: "__APP_KEY__" };
+          EOF
+          sed -i "s|__API_URL__|${{ secrets.API_URL }}|; s|__APP_KEY__|${{ secrets.APP_KEY }}|" www/js/config.js
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
