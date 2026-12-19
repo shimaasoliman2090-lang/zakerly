@@ -1,1 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>ذاكرلي | Zakerly</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h1>📖 ذاكرلي <small style="font-weight:400;font-size:.9rem;color:var(--mute)">Zakerly</small></h1>
+<p class="sub">ذاكرلي: تطبيق سهل وبسيط يساعدك تشرح الدرس لنفسك أو لابنك. صوّر الصفحة وخلّينا نلخّصها.</p>
 
+<div class="card">
+  <div class="seg" id="mode">
+    <button data-m="kid" class="on">🧒 للطفل</button>
+    <button data-m="parent">👩‍👧 للأب والأم</button>
+  </div>
+  <div class="seg wrap" id="subject">
+    <button data-s="auto" class="on">✨ تلقائي</button>
+    <button data-s="ar">📗 عربي</button>
+    <button data-s="en">🇬🇧 إنجليزي</button>
+    <button data-s="de">🇩🇪 ألماني</button>
+    <button data-s="sci">🔬 علوم</button>
+    <button data-s="math">➕ رياضيات</button>
+  </div>
+  <label class="pick" for="f"><span class="i">📷</span><span>صوّر الدرس أو اختر صورة</span></label>
+  <input id="f" type="file" accept="image/*" capture="environment" multiple>
+  <div class="thumbs" id="th"></div>
+  <button class="go" id="go" disabled>لخّص الدرس</button>
+  <div class="err" id="err" hidden></div>
+</div>
+
+<div class="card" id="qa">
+  <h2>🧑‍🏫 حلّ أسئلة الدرس</h2>
+  <p class="sub">صوّر الدرس من فوق الأول، وبعدين صوّر الأسئلة وأنا أحلّها من الدرس وأشرح وأوريكِ مكان الإجابة.</p>
+  <label class="pick" for="qf"><span class="i">❓</span><span>صوّر أسئلة الدرس</span></label>
+  <input id="qf" type="file" accept="image/*" capture="environment" multiple>
+  <div class="thumbs" id="qth"></div>
+  <button class="go" id="qgo" disabled>حلّ الأسئلة</button>
+  <div class="err" id="qerr" hidden></div>
+  <div id="qout"></div>
+</div>
+
+<div id="out" hidden>
+  <button class="go" id="pr" style="margin:0 0 10px">🖨️ اطبع الشرح • Print</button>
+  <div class="sub" id="prh" hidden>لو نافذة الطباعة ما ظهرتش: من قائمة الصفحة اختاري Export ثم PDF واطبعي الملف.</div>
+  <div class="card"><p class="title" id="t"></p><div id="subj" class="sub"></div></div>
+  <div class="card"><h2>📝 Lesson Summary • ملخّص الشرح</h2><div id="pts"></div></div>
+  <div class="card"><h2>🔤 معاني الكلمات</h2><div id="words"></div></div>
+  <div class="card" id="qcard" hidden><h2>🎯 اختبر نفسك</h2><div id="quiz"></div><p class="title" id="score"></p></div>
+  <div class="card" id="pcard" hidden><h2>💡 للأب والأم</h2><div class="tip" id="tip"></div></div>
+</div>
+<div class="card" id="hcard" hidden><h2>🗂️ دروسي السابقة</h2><div id="hist"></div></div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/prompts.js"></script>
+<script src="js/summary.js"></script>
+<script src="js/qa.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
