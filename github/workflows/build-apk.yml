@@ -29,7 +29,7 @@ jobs:
 
       - name: Install Capacitor and add Android
         run: |
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/text-to-speech@5 @capacitor/filesystem@6 @capacitor/share@6
           npx cap add android
 
       - name: Generate app icons and splash from assets/
@@ -38,7 +38,7 @@ jobs:
       - name: Add print support and camera permission
         run: |
           cp native/MainActivity.java android/app/src/main/java/com/lesson/summary/MainActivity.java
-          sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA" />\n    <application|' android/app/src/main/AndroidManifest.xml
+          sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA" />\n    <queries><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>\n    <application|' android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
       - name: Build debug APK
